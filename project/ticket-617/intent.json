@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-617",
+  "summary": "Refresh compatible minor/patch uv.lock dependencies (REFACTOR-018)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-617/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "uv.lock"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "00f275463b970ecc05c0d0c1441024e5595c33ec",
+    "targetBranch": "main",
+    "outcome": "Upgrade goal to 2.2.14 and refresh 34 compatible minor/patch packages in uv.lock without major bumps so goal dependencies --check reports fresh=true (REFACTOR-018).",
+    "nonGoals": [
+      "Editing pyproject.toml, source code, or performing major dependency bumps",
+      "Merging or approving pull requests without independent Validator review"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxAffectedComponents": 1,
+      "maxImplementationFiles": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Advance only compatible non-major dependency pins and goal==2.2.14 in uv.lock via uv lock --upgrade-package; no code, API, or schema changes.",
+      "components": [
+        {
+          "name": "python-lockfile",
+          "paths": [
+            "uv.lock"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket-617 merge commit on main to restore 00f275463b970ecc05c0d0c1441024e5595c33ec."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "goal dependencies --catalog .github/internal-dependencies.json --check",
+          "./project/governance-check.sh",
+          "PYTHONPATH=src:. python -m pytest tests/ -q --tb=short"
+        ],
+        "evidence": "project/ticket-617/README.md"
+      }
+    ]
+  }
+}
